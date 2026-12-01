@@ -33,7 +33,7 @@
         .lab-intro-text p { margin-bottom: 15px; text-indent: 2em; }
 
         /* 滑动相册 */
-        .photo-gallery { margin-bottom: 10px; margin-top: 20px; }
+        .photo-gallery { margin-bottom: 0; margin-top: 0; }
         .photo-scroll-container { display: flex; overflow-x: auto; gap: 15px; padding-bottom: 10px; scroll-behavior: smooth; }
         .photo-scroll-container::-webkit-scrollbar { height: 8px; }
         .photo-scroll-container::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
@@ -100,19 +100,6 @@
                 <p>实验室面向南方丘陵山区油茶等特色林果产业现代化与乡村振兴重大需求，聚焦林果机械化采收“卡脖子”难题，围绕林果智能感知、机械-枝条互作机理、林果采收机器人系统创制开展基础理论、关键技术与样机研发。</p>
                 <p>实验室现有科研梯队包含博士生 1 名、硕士研究生 6 名，形成梯队合理、学科交叉的创新团队。团队承担国家自然科学基金、湖南省自然科学基金等多项科研项目，在 <em>Computers and Electronics in Agriculture</em> 等高水平期刊发表系列研究成果，致力于为南方油茶等特色林果机械化采收提供原创技术与装备方案。</p>
             </div>
-
-            <!-- 视频相册 -->
-            <div class="photo-gallery">
-                <div class="photo-scroll-container">
-                    <video src="lab_video1.mp4" class="photo-scroll-item" controls muted playsinline autoplay loop></video>
-                    <video src="lab_video2.mp4" class="photo-scroll-item" controls muted playsinline></video>
-                    <video src="lab_video3.mp4" class="photo-scroll-item" controls muted playsinline></video>
-                    <video src="lab_video4.mp4" class="photo-scroll-item" controls muted playsinline></video>
-                </div>
-                <div class="scroll-hint">
-                    <i class="fas fa-arrows-alt-h"></i> 左右滑动查看更多实验室动态
-                </div>
-            </div>
         </div>
 
         <!-- 2. 研究方向 -->
@@ -127,7 +114,22 @@
             </ul>
         </div>
 
-        <!-- 3. 招生招聘 -->
+        <!-- 3. 视频相册 -->
+        <div class="card-section">
+            <div class="photo-gallery">
+                <div class="photo-scroll-container">
+                    <video src="lab_video1.mp4" class="photo-scroll-item" controls muted playsinline autoplay loop></video>
+                    <video src="lab_video2.mp4" class="photo-scroll-item" controls muted playsinline></video>
+                    <video src="lab_video3.mp4" class="photo-scroll-item" controls muted playsinline></video>
+                    <video src="lab_video4.mp4" class="photo-scroll-item" controls muted playsinline></video>
+                </div>
+                <div class="scroll-hint">
+                    <i class="fas fa-arrows-alt-h"></i> 左右滑动查看更多实验室动态
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 招生招聘 -->
         <div class="card-section" style="margin-bottom: 0;">
             <h2 class="section-title">招生招聘</h2>
             <p class="recruit-subtitle">面向有意向的学生 / 博士后</p>
