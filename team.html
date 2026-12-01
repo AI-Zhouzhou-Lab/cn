@@ -27,46 +27,38 @@
         .section-header h2 { font-size: 1.8em; font-weight: 700; color: #222; margin-right: 15px; }
         .section-header span { font-size: 1.2em; color: #777; }
 
-        /* 修改了图片的样式，使用 align-self: flex-start 避免被拉伸 */
-        .member-item { display: flex; gap: 30px; margin-bottom: 50px; align-items: flex-start;}
-        .member-photo { flex: 0 0 200px; width: 200px; border-radius: 8px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .member-info { flex: 1; min-width: 0; }
-        .member-name { font-size: 1.6em; font-weight: 600; color: #333; margin-bottom: 15px; }
-        .member-desc { color: #555; font-size: 1.05em; line-height: 1.9; text-align: justify; }
+        /* 成员卡片布局（支持左右两栏，左侧放照片和联系方式） */
+        .member-item { display: flex; gap: 40px; margin-bottom: 50px; align-items: flex-start;}
         
-        /* 新增：用于展示首页移过来的内容样式 */
-        .member-desc p { margin-bottom: 10px; }
-        .member-desc ul { margin-bottom: 15px; padding-left: 20px; list-style-type: disc; }
-
+        /* 左侧边栏：照片 + 联系方式 */
+        .member-sidebar { flex: 0 0 220px; display: flex; flex-direction: column; }
+        .member-photo { width: 100%; border-radius: 8px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        
         /* 联系方式样式 */
-        .sidebar-info { list-style: none; margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ddd; }
-        .sidebar-info li { margin-bottom: 10px; font-size: 0.95em; color: #555; display: flex; align-items: flex-start; line-height: 1.5; }
+        .sidebar-info { list-style: none; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+        .sidebar-info li { margin-bottom: 12px; font-size: 0.9em; color: #555; display: flex; align-items: center; line-height: 1.5; }
+        .sidebar-info li:last-child { margin-bottom: 0; }
         .sidebar-info .icon { width: 25px; margin-right: 10px; font-size: 1.1em; color: #222; text-align: center; flex-shrink: 0;}
         .sidebar-info a { color: #555; }
         .sidebar-info a:hover { color: #1a73e8; text-decoration: none; }
 
-        /* 招生板块样式 */
-        .recruit-section { border-top: 1px solid #eaeaea; padding-top: 20px; margin-top: 20px; }
-        .recruit-title { font-size: 1.4em; font-weight: 700; color: #222; border-left: 5px solid #e5231b; padding-left: 12px; margin-bottom: 15px; line-height: 1.2; }
-        .recruit-subtitle { font-size: 1.05em; font-weight: 700; color: #222; margin-bottom: 10px; }
-        .recruit-text { font-size: 1em; color: #555; line-height: 1.8; margin-bottom: 15px; text-align: justify; }
-        .scholarship-title { font-size: 1em; color: #777; margin-bottom: 10px; margin-top: 15px; font-weight: 600;}
+        /* 右侧内容 */
+        .member-info { flex: 1; min-width: 0; }
+        .member-name { font-size: 1.6em; font-weight: 600; color: #333; margin-bottom: 15px; }
+        .member-desc { color: #555; font-size: 1.05em; line-height: 1.9; text-align: justify; }
         
-        .scholarship-row { display: flex; align-items: flex-start; margin-bottom: 10px; font-size: 1em; line-height: 1.6; }
-        .scholarship-degree { flex: 0 0 150px; font-weight: 600; color: #333; }
-        .scholarship-links { color: #444; }
+        .member-desc p { margin-bottom: 10px; }
+        .member-desc ul { margin-bottom: 15px; padding-left: 20px; list-style-type: disc; }
 
+        /* 移动端适配 */
         @media (max-width: 900px) {
             .nav-container { flex-direction: column; padding: 15px; gap: 15px; }
             nav ul { justify-content: center; gap: 10px; }
-            .member-item { flex-direction: column; gap: 20px; align-items: center; }
-            .member-photo { width: 200px; }
+            .member-item { flex-direction: column; align-items: center; gap: 20px;}
+            .member-sidebar { flex: auto; width: 100%; max-width: 250px; }
             .member-info { text-align: center; width: 100%; }
             .member-desc { text-align: left; }
             .page-title { font-size: 36px; }
-            .sidebar-info li { justify-content: center; }
-            .scholarship-row { flex-direction: column; gap: 5px; }
-            .scholarship-degree { flex: none; }
         }
     </style>
 </head>
@@ -100,11 +92,22 @@
                 <h2>指导老师</h2>
                 <span>Faculty</span>
             </div>
+            
             <div class="member-item">
-                <img src="zheng.jpg" alt="郑洲洲" class="member-photo">
+                <!-- 左侧：照片与联系方式 -->
+                <div class="member-sidebar">
+                    <img src="zheng.jpg" alt="郑洲洲" class="member-photo">
+                    <ul class="sidebar-info">
+                        <li><span class="icon"><i class="fa-brands fa-google"></i></span> <a href="https://scholar.google.com/citations?user=hQRJr38AAAAJ&hl=en" target="_blank">Google Scholar</a></li>
+                        <li><span class="icon"><i class="fa-brands fa-orcid"></i></span> <a href="https://orcid.org/0000-0002-0822-1436" target="_blank">ORCID</a></li>
+                        <li><span class="icon"><i class="fa-solid fa-envelope"></i></span> <a href="mailto:zhengzz@hunau.edu.cn">zhengzz@hunau.edu.cn</a></li>
+                        <li><span class="icon"><i class="fa-solid fa-location-dot"></i></span> 湖南省长沙市湖南农业大学机电工程学院</li>
+                    </ul>
+                </div>
+
+                <!-- 右侧：个人简介 -->
                 <div class="member-info">
                     <h3 class="member-name">郑洲洲，博士</h3>
-                    
                     <div class="member-desc" style="text-align: left;">
                         <p style="margin-bottom: 5px;">硕士生导师</p>
                         <p style="margin-bottom: 15px;">湖南农业大学机电工程学院</p>
@@ -116,49 +119,8 @@
                             <li><strong>审稿专家：</strong>担任 COMPAG/BE/AIA/IPA/PP/ESWA/EAAI/TIM/TCSVT/KBS 等十余本中科院一区 SCI 杂志审稿专家，以及《农业机械学报》审稿专家。</li>
                         </ul>
                         
-                        <p style="margin-bottom: 25px;">以第一作者在 COMPAG/BE/ESWA/TIM/农机学报等期刊发表 SCI 论文十余篇，其中中科院一区论文 6 篇，累计影响因子 87.1，累计被引次数 1000 余次，H指数 20。</p>
-                        
-                        <h2 style="font-size: 1.2em; font-weight: 700; color: #222; margin-bottom: 15px;">具体研究方向包括：</h2>
-                        <ul style="margin-bottom: 30px; padding-left: 0; list-style: none;">
-                            <li style="margin-bottom: 10px; position: relative; padding-left: 25px; color: #444; font-size: 1.05em;"><span style="position: absolute; left: 0; top: 2px; color: #888; font-size: 0.8em;">▶</span> 果园采摘机器人与信息感知技术。</li>
-                            <li style="margin-bottom: 10px; position: relative; padding-left: 25px; color: #444; font-size: 1.05em;"><span style="position: absolute; left: 0; top: 2px; color: #888; font-size: 0.8em;">▶</span> 多模态融合与先进传感器。</li>
-                            <li style="margin-bottom: 10px; position: relative; padding-left: 25px; color: #444; font-size: 1.05em;"><span style="position: absolute; left: 0; top: 2px; color: #888; font-size: 0.8em;">▶</span> 基于深度学习的果树表型解析。</li>
-                            <li style="margin-bottom: 10px; position: relative; padding-left: 25px; color: #444; font-size: 1.05em;"><span style="position: absolute; left: 0; top: 2px; color: #888; font-size: 0.8em;">▶</span> 果树振动采收机理。</li>
-                            <li style="margin-bottom: 10px; position: relative; padding-left: 25px; color: #444; font-size: 1.05em;"><span style="position: absolute; left: 0; top: 2px; color: #888; font-size: 0.8em;">▶</span> 农业机器人与采收装备。</li>
-                        </ul>
+                        <p style="margin-bottom: 15px;">以第一作者在 COMPAG/BE/ESWA/TIM/农机学报等期刊发表 SCI 论文十余篇，其中中科院一区论文 6 篇，累计影响因子 87.1，累计被引次数 1000 余次，H指数 20。</p>
                     </div>
-
-                    <!-- 联系方式 -->
-                    <ul class="sidebar-info">
-                        <li><span class="icon"><i class="fa-brands fa-google"></i></span> <a href="https://scholar.google.com/citations?user=hQRJr38AAAAJ&hl=en" target="_blank">Google Scholar</a></li>
-                        <li><span class="icon"><i class="fa-brands fa-orcid"></i></span> <a href="https://orcid.org/0000-0002-0822-1436" target="_blank">ORCID</a></li>
-                        <li><span class="icon"><i class="fa-solid fa-envelope"></i></span> <a href="mailto:zhengzz@hunau.edu.cn">zhengzz@hunau.edu.cn</a></li>
-                        <li><span class="icon"><i class="fa-solid fa-location-dot"></i></span> 湖南省长沙市湖南农业大学机电工程学院</li>
-                    </ul>
-
-                    <!-- 招生信息 -->
-                    <div class="recruit-section">
-                        <h2 class="recruit-title">招生招聘</h2>
-                        <p class="recruit-subtitle">面向有意向的学生 / 博士后</p>
-                        <p class="recruit-text">
-                           课题组正积极招募具有农业工程、农业机器人、机器视觉和深度学习背景的优秀硕士、博士研究生及科研实习生。此外，我们热烈欢迎对机器人、自动控制及图像识别感兴趣的本科生加入。进组后，你不仅能获得农业机器人开发的实操经验，还有机会参与重大科技竞赛、获得综测加分，并大幅提升你的保研/考研简历竞争力。如果你对我们的研究感兴趣，请发送<a href="mailto:zhengzz@hunau.edu.cn">邮件</a>给我，邮件主题请注明“意向博士/硕士学生 [你的姓名]”，或通过<a href="https://www.hunau.edu.cn/" target="_blank">湖南农业大学</a>系统申请并在申请中提及我。由于邮件量较大，若未能一一回复敬请谅解。
-                        </p>
-                        
-                        <p class="scholarship-title">导师信息 :</p>
-                        <div class="scholarship-row">
-                            <div class="scholarship-degree">博士导师 :</div>
-                            <div class="scholarship-links"><a href="leader.html">傅隆生 教授</a></div>
-                        </div>
-                        <div class="scholarship-row">
-                            <div class="scholarship-degree">硕士导师 :</div>
-                            <div class="scholarship-links"><a href="leader.html">傅隆生 教授</a> 与 郑洲洲 博士</div>
-                        </div>
-                        <div class="scholarship-row">
-                            <div class="scholarship-degree">本科生导师 :</div>
-                            <div class="scholarship-links">郑洲洲 博士</div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </div>
@@ -170,7 +132,9 @@
                 <span>PhD Students</span>
             </div>
             <div class="member-item">
-                <img src="Fujiahui.jpg" alt="付嘉慧" class="member-photo">
+                <div class="member-sidebar">
+                    <img src="Fujiahui.jpg" alt="付嘉慧" class="member-photo">
+                </div>
                 <div class="member-info">
                     <h3 class="member-name">傅嘉辉</h3>
                     <div class="member-desc">
@@ -188,7 +152,7 @@
             </div>
             
             <div class="member-item">
-                <img src="Zhengbin.jpg" alt="郑彬" class="member-photo">
+                <div class="member-sidebar"><img src="Zhengbin.jpg" alt="郑彬" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">郑彬</h3>
                     <div class="member-desc">
@@ -198,7 +162,7 @@
             </div>
 
             <div class="member-item">
-                <img src="Chenbiao.jpg" alt="陈标" class="member-photo">
+                <div class="member-sidebar"><img src="Chenbiao.jpg" alt="陈标" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">陈标</h3>
                     <div class="member-desc">
@@ -208,7 +172,7 @@
             </div>
 
             <div class="member-item">
-                <img src="Wuyujie.jpg" alt="武雨洁" class="member-photo">
+                <div class="member-sidebar"><img src="Wuyujie.jpg" alt="武雨洁" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">武雨洁</h3>
                     <div class="member-desc">
@@ -218,7 +182,7 @@
             </div>
 
             <div class="member-item">
-                <img src="Tianwenbiao.jpg" alt="田文标" class="member-photo">
+                <div class="member-sidebar"><img src="Tianwenbiao.jpg" alt="田文标" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">田文标</h3>
                     <div class="member-desc">
@@ -228,7 +192,7 @@
             </div>
 
             <div class="member-item">
-                <img src="Zhoujunjie.jpg" alt="周俊杰" class="member-photo">
+                <div class="member-sidebar"><img src="Zhoujunjie.jpg" alt="周俊杰" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">周俊杰</h3>
                     <div class="member-desc">
@@ -238,7 +202,7 @@
             </div>
 
             <div class="member-item">
-                <img src="Liujunyu.jpg" alt="刘峻宇" class="member-photo">
+                <div class="member-sidebar"><img src="Liujunyu.jpg" alt="刘峻宇" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">刘峻宇</h3>
                     <div class="member-desc">
@@ -256,7 +220,7 @@
             </div>
             
             <div class="member-item">
-                <img src="Lijiachen.jpg" alt="李佳辰" class="member-photo">
+                <div class="member-sidebar"><img src="Lijiachen.jpg" alt="李佳辰" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">李佳辰</h3>
                     <div class="member-desc">
@@ -266,7 +230,7 @@
             </div>
 
             <div class="member-item">
-                <img src="Hujing.jpg" alt="胡晶" class="member-photo">
+                <div class="member-sidebar"><img src="Hujing.jpg" alt="胡晶" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">胡晶</h3>
                     <div class="member-desc">
@@ -276,7 +240,7 @@
             </div>
 
             <div class="member-item">
-                <img src="Zhangfang.jpg" alt="张芳" class="member-photo">
+                <div class="member-sidebar"><img src="Zhangfang.jpg" alt="张芳" class="member-photo"></div>
                 <div class="member-info">
                     <h3 class="member-name">张芳</h3>
                     <div class="member-desc">
