@@ -26,7 +26,7 @@
         .news-card p { margin-bottom: 15px; }
         .news-card p:last-child { margin-bottom: 0; }
 
-        /* ======= 滑动图片相册的容器样式 ======= */
+        /* ======= 核心修改：滑动图片容器 ======= */
         .news-img-slider {
             display: flex;
             overflow-x: auto;
@@ -38,31 +38,25 @@
             scrollbar-width: none; /* Firefox */
             -ms-overflow-style: none; /* IE 10+ */
         }
-        /* 隐藏 WebKit 浏览器的滚动条 */
         .news-img-slider::-webkit-scrollbar { 
-            display: none; 
+            display: none; /* WebKit */
         }
 
         /* 新闻图片的独立样式 */
         .news-img {
-            /* 修改：单张图片占容器的 100%，多张图片各占 25% 左右 */
-            flex: 0 0 100%; 
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
+            /* 固定高度，宽度自适应，这样图片就不会变成巨大一堵墙 */
+            height: 250px; 
+            width: auto; 
             border-radius: 6px;
             display: block;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            transition: transform 0.2s; /* 鼠标悬浮时的动画准备 */
+            transition: transform 0.2s; /* 鼠标悬浮动画 */
+            object-fit: cover;
         }
 
-        /* 鼠标放上去微微放大，增加互动感 */
+        /* 鼠标放上去微微放大 */
         .news-img:hover {
             transform: scale(1.02);
-        }
-
-        /* 当多张图片时，宽度缩减为 30% 左右，这样一张卡片里能同时看到两三张图 */
-        .news-img-slider.multi-image .news-img {
-            flex: 0 0 32%; 
         }
 
         /* 滑动提示小图标 */
@@ -83,9 +77,9 @@
             .news-date { font-size: 1.1em; }
             .news-card { padding: 20px; font-size: 1em; }
             
-            /* 手机端多图时，单张图占 75% 宽度，方便滑动 */
-            .news-img-slider.multi-image .news-img {
-                flex: 0 0 75%; 
+            /* 手机端图片高度缩小一点 */
+            .news-img {
+                height: 180px;
             }
         }
     </style>
@@ -121,8 +115,8 @@
                 <div class="news-card">
                     <p>2026年11月26日，林果采收智能感知与装备创制实验室开展了下半年组会暨阶段性汇报。硕博研究生与青年教师分别围绕科研进展、阶段成果及下一步计划进行了详细汇报，傅隆生教授针对个人发展规划与研究方向进行了深入指导。此次会议进一步统一了团队研究思路，明确了下一阶段的重点任务与发展方向。</p>
                     
-                    <!-- 已替换为真实图片 -->
-                    <div class="news-img-slider multi-image">
+                    <!-- 改成横向滑动展示，高度固定在250px左右 -->
+                    <div class="news-img-slider">
                         <img src="News11_1.jpg" alt="组会照片1" class="news-img">
                         <img src="News11_2.jpg" alt="组会照片2" class="news-img">
                     </div>
@@ -136,7 +130,6 @@
                 <div class="news-card">
                     <p>在2026年11月安徽合肥举办的农业具身智能技术与产业创新大会上，郑洲洲博士受邀作《油茶采收机器人关键技术研究》特邀报告并获颁感谢证书，刘峻宇同学进行了《基于轻量化YOLO11m的油茶果采摘机器人视觉系统研究》的海报展示。与会专家对实验室成果给予了高度肯定。</p>
                     
-                    <!-- 只有一张图的用法：去掉 multi-image 的 class -->
                     <div class="news-img-slider">
                         <img src="https://via.placeholder.com/800x600?text=Conference+Photo" alt="大会照片" class="news-img">
                     </div>
@@ -148,7 +141,7 @@
                 <div class="news-card">
                     <p>郑洲洲老师携研究生周俊杰、刘峻宇赴会参加“2026年智慧农业关键技术研究与应用国际研讨会”。期间，课题组与多位与会专家展开了深度交流，进一步拓宽了课题组的国际学术视野。</p>
                     
-                    <div class="news-img-slider multi-image">
+                    <div class="news-img-slider">
                         <img src="https://via.placeholder.com/800x600?text=Symposium+Photo+1" alt="研讨会照片1" class="news-img">
                         <img src="https://via.placeholder.com/800x600?text=Symposium+Photo+2" alt="研讨会照片2" class="news-img">
                     </div>
