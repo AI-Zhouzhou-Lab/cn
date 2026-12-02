@@ -32,30 +32,43 @@
         .lab-intro-text { font-size: 1.1em; color: #444; line-height: 2.1; text-align: justify; }
         .lab-intro-text p { margin-bottom: 15px; text-indent: 2em; }
 
-        /* ======= 通用滑动容器样式 ======= */
+        /* 单张居中大图样式 */
+        .single-photo-container {
+            margin-top: 35px;
+            text-align: center;
+        }
+        .single-photo {
+            width: 100%;
+            max-width: 800px; /* 控制最大宽度，使其居中且放大 */
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+
+        /* ======= 视频滑动容器样式 ======= */
         .photo-scroll-container { 
             display: flex; 
             overflow-x: auto; 
             gap: 15px; 
             padding-bottom: 10px; 
             scroll-behavior: smooth; 
-            scrollbar-width: none; /* 隐藏滚动条 */
+            scrollbar-width: none; 
             -ms-overflow-style: none;
         }
         .photo-scroll-container::-webkit-scrollbar { display: none; }
         
-        /* 统一设置图片和视频的尺寸，防止塌陷 */
-        .photo-scroll-item { 
+        .video-scroll-item { 
             flex: 0 0 auto; 
-            width: 400px;      /* 固定宽度 */
-            height: 250px;     /* 固定高度 */
+            width: 400px;      
+            height: 250px;     
             border-radius: 6px; 
             object-fit: cover; 
             box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
-            background-color: #eaeaea; /* 占位背景色改为浅灰，没加载出来也不难看 */
+            background-color: #eaeaea; 
             transition: transform 0.2s;
         }
-        .photo-scroll-item:hover { transform: scale(1.02); }
+        .video-scroll-item:hover { transform: scale(1.02); }
         
         .scroll-hint { 
             text-align: center; 
@@ -90,7 +103,7 @@
             .card-section { padding: 30px 20px; }
             .section-title { font-size: 1.5em; margin-bottom: 25px; }
             .lab-intro-text { font-size: 1.05em; }
-            .photo-scroll-item { width: 280px; height: 180px; } /* 手机端缩小卡片尺寸 */
+            .video-scroll-item { width: 280px; height: 180px; }
             .scholarship-row { flex-direction: column; gap: 5px; }
             .scholarship-degree { flex: none; }
         }
@@ -119,7 +132,7 @@
 
     <div class="main-container">
         
-        <!-- 1. 实验室简介 (包含文字、单张照片、视频墙) -->
+        <!-- 1. 实验室简介 -->
         <div class="card-section">
             <h1 class="section-title">实验室简介</h1>
             <div class="lab-intro-text">
@@ -128,20 +141,18 @@
                 <p>实验室现有科研梯队包含博士生 1 名、硕士研究生 6 名，形成梯队合理、学科交叉的创新团队。团队承担国家自然科学基金、湖南省自然科学基金等多项科研项目，在 <em>Computers and Electronics in Agriculture</em> 等高水平期刊发表系列研究成果，致力于为南方油茶等特色林果机械化采收提供原创技术与装备方案。</p>
             </div>
 
-            <!-- 照片墙滑动 (已清理多余占位图，修正路径) -->
-            <div class="photo-gallery" style="margin-top: 30px;">
-                <div class="photo-scroll-container">
-                    <img src="team.jpg" alt="团队合影" class="photo-scroll-item">
-                </div>
+            <!-- 团队照片居中展示 -->
+            <div class="single-photo-container">
+                <img src="team.jpg" alt="团队合影" class="single-photo">
             </div>
 
             <!-- 视频墙滑动 -->
-            <div class="photo-gallery" style="margin-top: 30px; border-top: 1px dashed #eee; padding-top: 25px;">
+            <div class="photo-gallery" style="margin-top: 40px; border-top: 1px dashed #eee; padding-top: 25px;">
                 <div class="photo-scroll-container">
-                    <video src="lab_video1.mp4" class="photo-scroll-item" controls muted playsinline autoplay loop></video>
-                    <video src="lab_video2.mp4" class="photo-scroll-item" controls muted playsinline></video>
-                    <video src="lab_video3.mp4" class="photo-scroll-item" controls muted playsinline></video>
-                    <video src="lab_video4.mp4" class="photo-scroll-item" controls muted playsinline></video>
+                    <video src="lab_video1.mp4" class="video-scroll-item" controls muted playsinline autoplay loop></video>
+                    <video src="lab_video2.mp4" class="video-scroll-item" controls muted playsinline></video>
+                    <video src="lab_video3.mp4" class="video-scroll-item" controls muted playsinline></video>
+                    <video src="lab_video4.mp4" class="video-scroll-item" controls muted playsinline></video>
                 </div>
                 <div class="scroll-hint">
                     <i class="fas fa-arrows-alt-h"></i> 左右滑动查看更多实验室视频
