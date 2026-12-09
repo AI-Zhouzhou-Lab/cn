@@ -31,15 +31,25 @@
             display: flex;
             overflow-x: auto;
             gap: 15px;
-            padding-bottom: 10px;
+            padding-bottom: 12px; /* 留出空间给滚动条 */
             margin-top: 20px;
             scroll-behavior: smooth;
-            /* 隐藏滚动条，让界面更干净 */
-            scrollbar-width: none; /* Firefox */
-            -ms-overflow-style: none; /* IE 10+ */
         }
+        
+        /* 自定义滚动条样式，使其美观且易用 */
         .news-img-slider::-webkit-scrollbar { 
-            display: none; /* WebKit */
+            height: 8px; 
+        }
+        .news-img-slider::-webkit-scrollbar-thumb { 
+            background: #ccc; 
+            border-radius: 4px; 
+        }
+        .news-img-slider::-webkit-scrollbar-thumb:hover {
+            background: #999;
+        }
+        .news-img-slider::-webkit-scrollbar-track { 
+            background: #f1f1f1; 
+            border-radius: 4px;
         }
 
         /* 新闻图片的独立样式 */
